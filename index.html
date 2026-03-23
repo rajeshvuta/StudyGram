@@ -67,8 +67,8 @@ body{display:flex;align-items:center;justify-content:center}
 /* HOME */
 #home{background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
 .h-head{padding:calc(var(--sat) + 14px) 22px 18px;flex-shrink:0;text-align:center}
-.h-logo{font-family:var(--f1);font-size:32px;font-weight:800;letter-spacing:-.6px;margin-bottom:3px}
-.h-logo span{background:linear-gradient(130deg,#818cf8,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h-logo{display:flex;align-items:center;justify-content:center;margin-bottom:3px}
+.h-logo svg{width:210px;height:44px}
 .h-sub{font-family:var(--f2);font-size:14px;color:var(--mu2)}
 .srch{flex-shrink:0;margin:0 20px 18px;display:flex;align-items:center;gap:9px;background:var(--s2);border:1px solid var(--bd2);border-radius:14px;padding:10px 14px}
 .srch input{background:none;border:none;outline:none;font-family:var(--f2);font-size:14px;color:var(--tx);flex:1}
@@ -207,6 +207,40 @@ body{display:flex;align-items:center;justify-content:center}
 #a2hs{position:absolute;bottom:0;left:0;right:0;z-index:2000;background:rgba(12,12,24,.97);backdrop-filter:blur(20px);border-top:.5px solid rgba(99,102,241,.3);padding:13px 18px calc(env(safe-area-inset-bottom,34px) + 8px);display:none;align-items:center;gap:12px;animation:sUp .45s cubic-bezier(.16,1,.3,1) both}
 @keyframes sUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 *{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+/* AUTH SCREEN */
+#auth{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.auth-wrap{width:100%;max-width:360px;padding:calc(var(--sat) + 32px) 28px calc(var(--sab) + 32px);display:flex;flex-direction:column;align-items:center}
+.auth-logo{display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.auth-logo svg{width:230px;height:48px}
+.auth-tagline{font-family:var(--f2);font-size:14px;color:var(--mu2);text-align:center;margin-bottom:36px}
+.auth-tabs{display:flex;gap:0;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:4px;width:100%;margin-bottom:28px}
+.auth-tab{flex:1;padding:9px 0;font-family:var(--f1);font-size:14px;font-weight:700;color:var(--mu);border:none;background:none;cursor:pointer;border-radius:10px;transition:all .2s}
+.auth-tab.on{background:var(--s3);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.auth-form{width:100%;display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.auth-field{display:flex;flex-direction:column;gap:6px}
+.auth-label{font-family:var(--f1);font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
+.auth-input{background:var(--s2);border:1.5px solid var(--bd2);border-radius:13px;padding:13px 15px;font-family:var(--f2);font-size:15px;color:var(--tx);outline:none;width:100%;transition:border-color .2s}
+.auth-input:focus{border-color:rgba(129,140,248,.6)}
+.auth-input::placeholder{color:var(--mu)}
+.auth-err{font-family:var(--f2);font-size:13px;color:#f87171;text-align:center;min-height:18px}
+.auth-btn{width:100%;padding:15px;background:linear-gradient(130deg,#6366f1,#818cf8);border:none;border-radius:14px;font-family:var(--f1);font-size:16px;font-weight:700;color:#fff;cursor:pointer;letter-spacing:-.2px;transition:opacity .15s,transform .1s;margin-top:4px}
+.auth-btn:active{opacity:.85;transform:scale(.98)}
+.auth-divider{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--bd2)}
+.auth-divider span{font-family:var(--f2);font-size:12px;color:var(--mu);white-space:nowrap}
+.auth-guest{width:100%;padding:13px;background:var(--s2);border:1.5px solid var(--bd2);border-radius:14px;font-family:var(--f1);font-size:14px;font-weight:600;color:var(--mu2);cursor:pointer;text-align:center;transition:background .15s}
+.auth-guest:active{background:var(--s3)}
+.auth-terms{font-family:var(--f2);font-size:11px;color:var(--mu);text-align:center;line-height:1.5;margin-top:16px}
+.h-avatar{position:absolute;top:calc(var(--sat) + 12px);right:20px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-size:15px;font-weight:800;color:#fff;cursor:pointer;border:2px solid rgba(255,255,255,.15);transition:transform .15s}
+.h-avatar:active{transform:scale(.9)}
+#umenu{position:absolute;top:calc(var(--sat) + 58px);right:16px;background:rgba(18,18,34,.97);border:1px solid var(--bd2);border-radius:16px;padding:6px;z-index:500;backdrop-filter:blur(20px);min-width:180px;display:none;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.umenu-header{padding:10px 12px 8px;border-bottom:.5px solid var(--bd)}
+.umenu-name{font-family:var(--f1);font-size:14px;font-weight:700;color:var(--tx)}
+.umenu-email{font-family:var(--f2);font-size:11px;color:var(--mu);margin-top:1px}
+.umenu-item{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:var(--f1);font-size:13px;font-weight:600;color:var(--mu2);transition:background .15s}
+.umenu-item:active{background:var(--s3);color:var(--tx)}
+.umenu-item.danger{color:#f87171}
 </style>
 </head>
 <body>
@@ -219,11 +253,107 @@ body{display:flex;align-items:center;justify-content:center}
     <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/><rect x="22.5" y="3.5" width="2" height="5" rx="1" fill="rgba(255,255,255,0.4)"/><rect x="2" y="2" width="18" height="8" rx="2" fill="white"/></svg>
   </div>
 </div>
+<!-- AUTH SCREEN -->
+<div id="auth" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <svg viewBox="0 0 230 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+          <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+          <linearGradient id="lg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0.7"/></linearGradient>
+        </defs>
+        <!-- Icon: open book with spark -->
+        <rect x="2" y="8" width="32" height="32" rx="9" fill="url(#lg3)"/>
+        <!-- Book pages left -->
+        <path d="M9 16 C9 16 13 15 18 16.5 L18 32 C13 30.5 9 32 9 32 Z" fill="rgba(255,255,255,0.9)"/>
+        <!-- Book pages right -->
+        <path d="M18 16.5 C23 15 27 16 27 16 L27 32 C27 32 23 30.5 18 32 Z" fill="rgba(255,255,255,0.75)"/>
+        <!-- Spine line -->
+        <line x1="18" y1="16.5" x2="18" y2="32" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+        <!-- Spark top-right of icon -->
+        <circle cx="30.5" cy="11.5" r="4" fill="#07070f"/>
+        <path d="M30.5 8 L31.3 10.7 L34 11.5 L31.3 12.3 L30.5 15 L29.7 12.3 L27 11.5 L29.7 10.7 Z" fill="#fbbf24"/>
+        <!-- Wordmark "Study" -->
+        <text x="43" y="34" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" letter-spacing="-0.8" fill="url(#lg2)">Study</text>
+        <!-- Wordmark "Gram" — slightly lighter weight, same gradient -->
+        <text x="121" y="34" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" letter-spacing="-0.8" fill="rgba(240,238,255,0.92)">Gram</text>
+      </svg>
+    </div>
+    <div class="auth-tagline">Swipe through lessons. Ace your classes.</div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tab-reg" onclick="authTab('reg')">Create Account</button>
+      <button class="auth-tab" id="tab-login" onclick="authTab('login')">Sign In</button>
+    </div>
+    <!-- Register form -->
+    <div id="form-reg" class="auth-form">
+      <div class="auth-field">
+        <div class="auth-label">Full Name</div>
+        <input class="auth-input" id="reg-name" type="text" placeholder="Alex Johnson" autocomplete="name">
+      </div>
+      <div class="auth-field">
+        <div class="auth-label">Email</div>
+        <input class="auth-input" id="reg-email" type="email" placeholder="alex@email.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <div class="auth-label">Password</div>
+        <input class="auth-input" id="reg-pass" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+      </div>
+      <div class="auth-field">
+        <div class="auth-label">Confirm Password</div>
+        <input class="auth-input" id="reg-pass2" type="password" placeholder="Repeat your password" autocomplete="new-password">
+      </div>
+      <div class="auth-err" id="reg-err"></div>
+      <button class="auth-btn" onclick="doRegister()">Create Account 🚀</button>
+    </div>
+    <!-- Login form -->
+    <div id="form-login" class="auth-form" style="display:none">
+      <div class="auth-field">
+        <div class="auth-label">Email</div>
+        <input class="auth-input" id="login-email" type="email" placeholder="alex@email.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <div class="auth-label">Password</div>
+        <input class="auth-input" id="login-pass" type="password" placeholder="Your password" autocomplete="current-password">
+      </div>
+      <div class="auth-err" id="login-err"></div>
+      <button class="auth-btn" onclick="doLogin()">Sign In →</button>
+    </div>
+    <div class="auth-divider"><span>or</span></div>
+    <button class="auth-guest" onclick="guestMode()">👻 Continue as Guest</button>
+    <div class="auth-terms">By creating an account you agree to our<br>Terms of Service and Privacy Policy</div>
+  </div>
+</div>
 <!-- HOME -->
-<div id="home" class="screen">
-  <div class="h-head">
-    <div class="h-logo"><span>StudyGram</span></div>
-    <div class="h-sub">Swipe through lessons. Ace your classes.</div>
+<div id="home" class="screen off-r">
+  <div class="h-head" style="position:relative">
+    <div class="h-logo">
+      <svg viewBox="0 0 230 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hlg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+          <linearGradient id="hlg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.9"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0.7"/></linearGradient>
+        </defs>
+        <rect x="2" y="8" width="32" height="32" rx="9" fill="url(#hlg3)"/>
+        <path d="M9 16 C9 16 13 15 18 16.5 L18 32 C13 30.5 9 32 9 32 Z" fill="rgba(255,255,255,0.9)"/>
+        <path d="M18 16.5 C23 15 27 16 27 16 L27 32 C27 32 23 30.5 18 32 Z" fill="rgba(255,255,255,0.75)"/>
+        <line x1="18" y1="16.5" x2="18" y2="32" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+        <circle cx="30.5" cy="11.5" r="4" fill="#07070f"/>
+        <path d="M30.5 8 L31.3 10.7 L34 11.5 L31.3 12.3 L30.5 15 L29.7 12.3 L27 11.5 L29.7 10.7 Z" fill="#fbbf24"/>
+        <text x="43" y="34" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" letter-spacing="-0.8" fill="url(#hlg2)">Study</text>
+        <text x="121" y="34" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" letter-spacing="-0.8" fill="rgba(240,238,255,0.92)">Gram</text>
+      </svg>
+    </div>
+    <div class="h-sub" id="h-welcome">Swipe through lessons. Ace your classes.</div>
+    <div class="h-avatar" id="h-avatar" onclick="toggleUMenu()" style="display:none"></div>
+  </div>
+  <!-- User menu -->
+  <div id="umenu">
+    <div class="umenu-header">
+      <div class="umenu-name" id="um-name">Guest</div>
+      <div class="umenu-email" id="um-email"></div>
+    </div>
+    <div class="umenu-item" onclick="closeUMenu();openProg()">📊  View Progress</div>
+    <div class="umenu-item danger" onclick="doSignOut()">👋  Sign Out</div>
   </div>
   <div class="srch">
     <span style="font-size:15px;opacity:.4">🔍</span>
@@ -1207,7 +1337,7 @@ function closeProg(){
 
 // ═══════════════ SCREEN TRANSITIONS ═══════════════
 function showScr(id){
-  ['home','lesson','prog'].forEach(function(s){
+  ['auth','home','lesson','prog'].forEach(function(s){
     var el=document.getElementById(s);if(!el)return;
     el.classList.remove('off-r','off-d');
     if(s!==id){
@@ -1281,9 +1411,150 @@ function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.flo
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
 function dismissA2HS(){var b=document.getElementById('a2hs');if(!b)return;b.style.transition='transform .3s ease,opacity .3s ease';b.style.transform='translateY(110%)';b.style.opacity='0';setTimeout(function(){b.style.display='none';},320);sessionStorage.setItem('a2hs','1');}
 
+// ═══════════════ AUTH ═══════════════
+var CURRENT_USER = null;
+
+function authTab(t) {
+  document.getElementById('tab-reg').classList.toggle('on', t==='reg');
+  document.getElementById('tab-login').classList.toggle('on', t==='login');
+  document.getElementById('form-reg').style.display = t==='reg' ? 'flex' : 'none';
+  document.getElementById('form-login').style.display = t==='login' ? 'flex' : 'none';
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('sg_users') || '{}'); } catch(e) { return {}; }
+}
+function saveUsers(u) { try { localStorage.setItem('sg_users', JSON.stringify(u)); } catch(e) {} }
+function setSession(user) {
+  try { localStorage.setItem('sg_session', JSON.stringify({email:user.email,name:user.name,ts:Date.now()})); } catch(e) {}
+}
+function getSession() {
+  try { var s=JSON.parse(localStorage.getItem('sg_session')||'null'); return s; } catch(e) { return null; }
+}
+function clearSession() { try { localStorage.removeItem('sg_session'); } catch(e) {} }
+
+function avatarColor(name) {
+  var colors=['#6366f1','#8b5cf6','#ec4899','#f59e0b','#10b981','#0ea5e9','#f43f5e'];
+  var i=0; for(var c=0;c<name.length;c++) i+=name.charCodeAt(c);
+  return colors[i % colors.length];
+}
+function avatarInitials(name) {
+  var parts = name.trim().split(' ').filter(Boolean);
+  if(parts.length >= 2) return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+  return name.slice(0,2).toUpperCase();
+}
+
+function loginUser(user) {
+  CURRENT_USER = user;
+  setSession(user);
+  var av = document.getElementById('h-avatar');
+  var initials = avatarInitials(user.name);
+  av.textContent = initials;
+  av.style.background = avatarColor(user.name);
+  av.style.display = 'flex';
+  document.getElementById('h-welcome').textContent = 'Welcome back, ' + user.name.split(' ')[0] + '! 👋';
+  document.getElementById('um-name').textContent = user.name;
+  document.getElementById('um-email').textContent = user.email;
+  showScr('home');
+  buildHome();
+}
+
+function doRegister() {
+  var name = document.getElementById('reg-name').value.trim();
+  var email = document.getElementById('reg-email').value.trim().toLowerCase();
+  var pass = document.getElementById('reg-pass').value;
+  var pass2 = document.getElementById('reg-pass2').value;
+  var err = document.getElementById('reg-err');
+  err.textContent = '';
+  if(!name) { err.textContent = 'Please enter your name.'; return; }
+  if(name.length < 2) { err.textContent = 'Name must be at least 2 characters.'; return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; return; }
+  if(pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; return; }
+  if(pass !== pass2) { err.textContent = 'Passwords do not match.'; return; }
+  var users = getUsers();
+  if(users[email]) { err.textContent = 'An account with that email already exists.'; return; }
+  // Simple hash (XOR + shift — not cryptographic, just obfuscation for local storage demo)
+  var h = 0; for(var i=0;i<pass.length;i++) h=(h<<5)-h+pass.charCodeAt(i)|0;
+  users[email] = { name:name, email:email, passHash:h, joined:Date.now() };
+  saveUsers(users);
+  toast('Account created! Welcome, ' + name.split(' ')[0] + '! 🎉');
+  loginUser(users[email]);
+}
+
+function doLogin() {
+  var email = document.getElementById('login-email').value.trim().toLowerCase();
+  var pass = document.getElementById('login-pass').value;
+  var err = document.getElementById('login-err');
+  err.textContent = '';
+  if(!email) { err.textContent = 'Please enter your email.'; return; }
+  if(!pass) { err.textContent = 'Please enter your password.'; return; }
+  var users = getUsers();
+  if(!users[email]) { err.textContent = 'No account found with that email.'; return; }
+  var h = 0; for(var i=0;i<pass.length;i++) h=(h<<5)-h+pass.charCodeAt(i)|0;
+  if(users[email].passHash !== h) { err.textContent = 'Incorrect password. Try again.'; return; }
+  loginUser(users[email]);
+}
+
+function guestMode() {
+  CURRENT_USER = { name:'Guest', email:'', guest:true };
+  var av = document.getElementById('h-avatar');
+  av.textContent = '👤';
+  av.style.background = '#334155';
+  av.style.display = 'flex';
+  document.getElementById('h-welcome').textContent = 'Swipe through lessons. Ace your classes.';
+  document.getElementById('um-name').textContent = 'Guest User';
+  document.getElementById('um-email').textContent = 'Not signed in';
+  showScr('home');
+  buildHome();
+}
+
+function doSignOut() {
+  clearSession();
+  CURRENT_USER = null;
+  closeUMenu();
+  document.getElementById('h-avatar').style.display = 'none';
+  document.getElementById('h-welcome').textContent = 'Swipe through lessons. Ace your classes.';
+  // Clear auth form fields
+  ['reg-name','reg-email','reg-pass','reg-pass2','login-email','login-pass'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  ['reg-err','login-err'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.textContent='';
+  });
+  authTab('reg');
+  showScr('auth');
+}
+
+function toggleUMenu() {
+  var m = document.getElementById('umenu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+function closeUMenu() { document.getElementById('umenu').style.display = 'none'; }
+
+// Close user menu when tapping outside
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('umenu');
+  var avatar = document.getElementById('h-avatar');
+  if(menu && menu.style.display === 'block' && !menu.contains(e.target) && e.target !== avatar) {
+    closeUMenu();
+  }
+});
+
+// ═══════════════ BOOT ═══════════════
+function boot() {
+  var session = getSession();
+  if(session) {
+    var users = getUsers();
+    var user = users[session.email];
+    if(user) { loginUser(user); return; }
+  }
+  // No session — show auth screen
+  showScr('auth');
+}
+
 // ═══════════════ INIT ═══════════════
 tick();setInterval(tick,15000);
-buildHome();
+boot();
 bindGestures();
 </script>
 </body>
